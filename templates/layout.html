@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8" />
+        <title>{% block title %}{% endblock %}</title>
+        <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='site.css')}}" />
+    </head>
+
+    <body>
+        <div class="navbar">
+            <a href="{{ url_for('home') }}" class="navbar-brand">Home</a>
+            <br>
+            <a href="{{ url_for('gamemechanics') }}" class="navbar-item">Game Mechanics</a>
+            <br>
+            <a href="{{ url_for('playercount') }}" class="navbar-item">Player Count</a>
+            <br>
+            <a href="{{ url_for('playtime') }}" class="navbar-item">Playtime</a>
+            <br>
+            <a href="{{ url_for('playerage') }}" class="navbar-item">Player Age</a>
+            <br>
+            <a href="{{ url_for('expansions') }}" class="navbar-item">Expansions</a>
+            <br>
+            <a href="{{ url_for('company') }}" class="navbar-item">Company</a>
+        </div>
+
+        <div class="body-content">
+            {% block content %}
+            {% endblock %}
+        </div>
+    </body>
+</html>

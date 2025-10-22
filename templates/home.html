@@ -1,0 +1,13 @@
+{% extends "layout.html" %}
+{% block title %}
+Home
+{% endblock %}
+{% block content %}
+    <h1>Welcome to the website that solves your board game decision making needs!</h1>
+    <p>We have a database with information on the following board games. 
+        You just pick which criteria to navigate by and we'll recommend the right board game for you!</p>
+    <br>
+    {% for boardgame in boardgames %}
+    <p>{{ boardgame[0] }} made by {{ boardgame[1] }}</p>
+    {% endfor %}
+{% endblock %}
