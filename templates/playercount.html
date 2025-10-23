@@ -3,10 +3,30 @@
 Player Count
 {% endblock %}
 {% block content %}
-    <h1>How many people would you like to play with?</h1>
-    <form action="/playercount/submit" method="post">
-        <label for="playercount">Number of players (Between {{ minplayers }} and {{ maxplayers }}):</label>
-        <input type="number" id="playercount" name="playercount" min="{{ minplayers }}" max="{{ maxplayers }}">
-        <input type="submit">
-    </form>
+    {% if not boardgamesselectedplayercount %}
+        <h1>How many people would you like to play with?</h1>
+        <form action="/playercount/submit" method="post">
+            <label for="playercount">Number of players (Between {{ minplayers }} and {{ maxplayers }}):</label>
+            <input type="number" id="playercount" name="playercount" min="{{ minplayers }}" max="{{ maxplayers }}">
+            <input type="submit">
+        </form>
+    {% else %}
+        <h1>Board games playable by {{ players }} players</h1>
+        <table>
+            <tr>
+                <th>Board Game</th>
+                <th>Player Count</th>
+                <th>Playtime in Minutes</th>
+                <th>Minimum Age</th>
+            </tr>
+            {% for boardgame in boardgamesselectedplayercount %}
+                <tr>
+                    <td>{{ boardgame[1] }}</td>
+                    <td>{{ boardgame[2] }} - {{ boardgame[3] }}</td>
+                    <td>{{ boardgame[4] }} - {{ boardgame[5] }}</td>
+                    <td>{{ boardgame[6] }}</td>
+                </tr>
+            {% endfor %}
+        </table>
+    {% endif %}
 {% endblock %}

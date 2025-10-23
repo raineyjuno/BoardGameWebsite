@@ -86,7 +86,21 @@ def playercountsearch():
 @app.route('/playercount/submit', methods=['POST'])
 def playercountsubmit():
     players=request.form.get("playercount")
-    return players
+    try:
+        players=int(players)
+    except:
+        return render_template(
+        "playercount.html",
+        minplayers=minplayers,
+        maxplayers=maxplayers)
+    boardgamesselectedplayercount=[]
+    for boardgame in boardgames:
+        if boardgame[2]<=players and boardgame[3]>= players:
+            boardgamesselectedplayercount.append(boardgame)
+    return render_template(
+        "playercount.html",
+        players=players,
+        boardgamesselectedplayercount=boardgamesselectedplayercount)
 
 @app.route("/playtime/")
 def playtimesearch():
