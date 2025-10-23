@@ -7,6 +7,11 @@
     </head>
 
     <body>
+        <div class="body-content">
+            {% block content %}
+            {% endblock %}
+        </div>
+
         <div class="navbar">
             <a href="{{ url_for('home') }}" class="navbar-brand">Home</a>
             <a href="{{ url_for('gamemechanics') }}" class="navbar-item">Game Mechanics</a>
@@ -15,11 +20,6 @@
             <a href="{{ url_for('playerage') }}" class="navbar-item">Player Age</a>
             <a href="{{ url_for('expansions') }}" class="navbar-item">Expansions</a>
             <a href="{{ url_for('company') }}" class="navbar-item">Company</a>
-        </div>
-
-        <div class="body-content">
-            {% block content %}
-            {% endblock %}
         </div>
     </body>
 </html>
