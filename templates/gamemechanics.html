@@ -3,5 +3,22 @@
 Game Mechanics
 {% endblock %}
 {% block content %}
-    <p>What game mechanic do you want in your next board game?</p>
+    {% if not boardgamesselectedmechanics %}
+        <h1>What game mechanic do you want in your next board game?</h1>
+        <form action="/gamemechanics/submit" method="post">
+            {% for gamemechanic in gamemechanics %}
+                <label for="{{ gamemechanic[1] }}">{{ gamemechanic[1] }}</label>
+                <input type="checkbox" id="{{ gamemechanic[1] }}" name="checkbox" value="{{ gamemechanic[1] }}"><br>
+            {% endfor %}
+            <input type="submit" value="Submit">
+        </form>
+    {% else %}
+        <h1>Board games that have your chosen mechanics</h1>
+        {% for index in indexes %}
+            <h2>{{ gamemechanics[index] }}</h2>
+            {% for boardgame in boardgamesselectedmechanics[index] %}
+                <p>{{ boardgame }}</p>
+            {% endfor %}
+        {% endfor %}
+    {% endif %}
 {% endblock %}

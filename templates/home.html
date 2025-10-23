@@ -7,7 +7,7 @@ Home
     <p>We have a database with information on the following board games. 
         You just pick which criteria to navigate by and we'll recommend the right board game for you!</p>
     <br>
-    {% for boardgame in boardgames %}
-    <p>{{ boardgame[0] }} made by {{ boardgame[1] }}</p>
+    {% for boardgameandcompany in boardgamesandcompanies %}
+    <p>{{ boardgameandcompany[0] }} made by {{ boardgameandcompany[1] }}</p>
     {% endfor %}
 {% endblock %}
