@@ -8,12 +8,27 @@ db = sqlite3.connect('boardgames.db')
 cursor = db.cursor()
 cursor.execute('select BOARD_GAME.name, COMPANY.name from BOARD_GAME, COMPANY where COMPANY.id == BOARD_GAME.company_id')
 boardgamesandcompanies=cursor.fetchall()
+
 cursor.execute('select * from GAME_MECHANIC')
 gamemechanics=cursor.fetchall()
+
 cursor.execute('select * from BOARD_GAME')
 boardgames=cursor.fetchall()
+
 cursor.execute('select * from BOARD_GAME_MECHANIC')
 boardgamemechanics=cursor.fetchall()
+
+cursor.execute('select distinct BOARD_GAME.name from BOARD_GAME, BOARD_GAME_EXPANSION where BOARD_GAME.id==BOARD_GAME_EXPANSION.board_game_id')
+boardgameswithexpansions=cursor.fetchall()
+
+cursor.execute('select * from EXPANSION')
+expansions=cursor.fetchall()
+
+cursor.execute('select * from BOARD_GAME_EXPANSION')
+boardgameexpansions=cursor.fetchall()
+
+cursor.execute('select * from COMPANY')
+companies=cursor.fetchall()
 
 app = Flask(__name__)
 
@@ -55,9 +70,6 @@ def gamemechanicssubmit():
         boardgamesselectedmechanics=boardgamesselectedmechanics,
         indexes=indexes)
 
-
-    
-
 @app.route("/playercount/")
 def playercountsearch():
     return render_template("playercount.html")
@@ -72,8 +84,64 @@ def playeragesearch():
 
 @app.route("/expansions/")
 def expansionssearch():
-    return render_template("expansions.html")
+    return render_template(
+        "expansions.html",
+        boardgames=boardgameswithexpansions)
+
+@app.route('/expansions/submit', methods=['POST'])
+def expansionssubmit():
+    selected_options = request.form.getlist('checkbox')
+    if len(selected_options)==0:
+        return render_template(
+            "expansions.html",
+            boardgames=boardgameswithexpansions)
+    expansionsselectedboardgames=[]
+    index=0
+    indexes=[]
+    for option in selected_options:
+        expansionsselectedboardgames.append([])
+        indexes.append(index)
+        for boardgame in boardgames:
+            if boardgame[1]==option:
+                for boardgameexpansion in boardgameexpansions:
+                    if boardgameexpansion[0]==boardgame[0]:
+                        expansionsselectedboardgames[index].append(expansions[boardgameexpansion[1]-1])
+                index+=1
+                continue
+    return render_template(
+        "expansions.html",
+        boardgames=selected_options,
+        expansionsselectedboardgames=expansionsselectedboardgames,
+        indexes=indexes)
 
 @app.route("/company/")
 def companysearch():
-    return render_template("company.html")
+    return render_template(
+        "company.html",
+        companies=companies)
+
+@app.route('/company/submit', methods=['POST'])
+def companysubmit():
+    selected_options = request.form.getlist('checkbox')
+    if len(selected_options)==0:
+        return render_template(
+            "company.html",
+            companies=companies)
+    boardgamesselectedcompanies=[]
+    index=0
+    indexes=[]
+    for option in selected_options:
+        boardgamesselectedcompanies.append([])
+        indexes.append(index)
+        for company in companies:
+            if company[1]==option:
+                for boardgame in boardgames:
+                    if boardgame[7]==company[0]:
+                        boardgamesselectedcompanies[index].append(boardgame)
+                index+=1
+                continue
+    return render_template(
+        "company.html",
+        companies=selected_options,
+        boardgamesselectedcompanies=boardgamesselectedcompanies,
+        indexes=indexes)

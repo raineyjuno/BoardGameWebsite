@@ -3,5 +3,35 @@
 Company
 {% endblock %}
 {% block content %}
-    <p>What company's board games would you like to view?</p>
+    {% if not boardgamesselectedcompanies %}
+        <h1>What companies' board games would you like to view?</h1>
+        <form action="/company/submit" method="post">
+            {% for company in companies %}
+                <label for="{{ company[1] }}">{{ company[1] }}</label>
+                <input type="checkbox" id="{{ company[1] }}" name="checkbox" value="{{ company[1] }}"><br>
+            {% endfor %}
+            <input type="submit" value="Submit">
+        </form>
+    {% else %}
+        <h1>Board games that are made by your chosen companies</h1>
+        {% for index in indexes %}
+            <h2>{{ companies[index] }}</h2>
+            <table>
+                <tr>
+                    <th>Board Game</th>
+                    <th>Player Count</th>
+                    <th>Playtime in Minutes</th>
+                    <th>Minimum Age</th>
+                </tr>
+                {% for boardgame in boardgamesselectedcompanies[index] %}
+                    <tr>
+                        <td>{{ boardgame[1] }}</td>
+                        <td>{{ boardgame[2] }} - {{ boardgame[3] }}</td>
+                        <td>{{ boardgame[4] }} - {{ boardgame[5] }}</td>
+                        <td>{{ boardgame[6] }}</td>
+                    </tr>
+                {% endfor %}
+            </table>
+        {% endfor %}
+    {% endif %}
 {% endblock %}

@@ -3,5 +3,35 @@
 Expansions
 {% endblock %}
 {% block content %}
-    <p>Which board game's expansions would you like to view?</p>
+    {% if not expansionsselectedboardgames %}
+        <h1>What board games' expansions would you like to view?</h1>
+        <form action="/expansions/submit" method="post">
+            {% for boardgame in boardgames %}
+                <label for="{{ boardgame[0] }}">{{ boardgame[0] }}</label>
+                <input type="checkbox" id="{{ boardgame[0] }}" name="checkbox" value="{{ boardgame[0] }}"><br>
+            {% endfor %}
+            <input type="submit" value="Submit">
+        </form>
+    {% else %}
+        <h1>Expansions for your chosen board games</h1>
+        {% for index in indexes %}
+            <h2>{{ boardgames[index] }}</h2>
+            <table>
+                <tr>
+                    <th>Expansion</th>
+                    <th>Player Count</th>
+                    <th>Playtime in Minutes</th>
+                    <th>Minimum Age</th>
+                </tr>
+                {% for expansion in expansionsselectedboardgames[index] %}
+                    <tr>
+                        <td>{{ expansion[1] }}</td>
+                        <td>{{ expansion[2] }} - {{ expansion[3] }}</td>
+                        <td>{{ expansion[4] }} - {{ expansion[5] }}</td>
+                        <td>{{ expansion[6] }}</td>
+                    </tr>
+                {% endfor %}
+            </table>
+        {% endfor %}
+    {% endif %}
 {% endblock %}
