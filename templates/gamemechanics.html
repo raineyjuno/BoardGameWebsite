@@ -16,10 +16,22 @@ Game Mechanics
         <h1>Board games that have your chosen mechanics</h1>
         {% for index in indexes %}
             <h2>{{ gamemechanics[index] }}</h2>
-            {% for boardgame in boardgamesselectedmechanics[index] %}
-                <p>{{ boardgame[1] }} is played with {{ boardgame[2] }} to {{ boardgame[3] }} players. 
-                    It takes between {{boardgame [4] }} and {{boardgame [5] }} minutes to play, and can be played by people ages {{boardgame [6] }} and up.</p>
-            {% endfor %}
+            <table>
+                <tr>
+                    <th>Board Game</th>
+                    <th>Player Count</th>
+                    <th>Playtime in Minutes</th>
+                    <th>Minimum Age</th>
+                </tr>
+                {% for boardgame in boardgamesselectedmechanics[index] %}
+                    <tr>
+                        <td>{{ boardgame[1] }}</td>
+                        <td>{{ boardgame[2] }} - {{ boardgame[3] }}</td>
+                        <td>{{ boardgame[4] }} - {{ boardgame[5] }}</td>
+                        <td>{{ boardgame[6] }}</td>
+                    </tr>
+                {% endfor %}
+            </table>
         {% endfor %}
     {% endif %}
 {% endblock %}
