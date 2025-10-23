@@ -30,6 +30,12 @@ boardgameexpansions=cursor.fetchall()
 cursor.execute('select * from COMPANY')
 companies=cursor.fetchall()
 
+minplayers=boardgames[0][2]
+maxplayers=boardgames[0][3]
+for boardgame in boardgames:
+    minplayers=min(minplayers, boardgame[2])
+    maxplayers=max(maxplayers, boardgame[3])
+
 app = Flask(__name__)
 
 @app.route("/")
@@ -72,7 +78,15 @@ def gamemechanicssubmit():
 
 @app.route("/playercount/")
 def playercountsearch():
-    return render_template("playercount.html")
+    return render_template(
+        "playercount.html",
+        minplayers=minplayers,
+        maxplayers=maxplayers)
+
+@app.route('/playercount/submit', methods=['POST'])
+def playercountsubmit():
+    players=request.form.get("playercount")
+    return players
 
 @app.route("/playtime/")
 def playtimesearch():
