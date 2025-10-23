@@ -32,6 +32,10 @@ def gamemechanicssearch():
 @app.route('/gamemechanics/submit', methods=['POST'])
 def gamemechanicssubmit():
     selected_options = request.form.getlist('checkbox')
+    if len(selected_options)==0:
+        return render_template(
+            "gamemechanics.html",
+            gamemechanics=gamemechanics)
     boardgamesselectedmechanics=[]
     index=0
     indexes=[]

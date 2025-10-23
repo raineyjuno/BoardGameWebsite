@@ -17,7 +17,8 @@ Game Mechanics
         {% for index in indexes %}
             <h2>{{ gamemechanics[index] }}</h2>
             {% for boardgame in boardgamesselectedmechanics[index] %}
-                <p>{{ boardgame }}</p>
+                <p>{{ boardgame[1] }} is played with {{ boardgame[2] }} to {{ boardgame[3] }} players. 
+                    It takes between {{boardgame [4] }} and {{boardgame [5] }} minutes to play, and can be played by people ages {{boardgame [6] }} and up.</p>
             {% endfor %}
         {% endfor %}
     {% endif %}
