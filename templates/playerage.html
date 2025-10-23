@@ -3,5 +3,31 @@
 Player Age
 {% endblock %}
 {% block content %}
-    <p>How old is your youngest player?</p>
+    {% if not boardgamesselectedplayerage %}
+        <h1>How old is you youngest player?</h1>
+        <p>If they are younger than {{ minplayerage }} there are no games on this database they can play</p>
+        <form action="/playerage/submit" method="post">
+            <label for="playerage">Number of players (At least {{ minplayerage }}):</label>
+            <input type="number" id="playerage" name="playerage" min="{{ minplayerage }}">
+            <input type="submit">
+        </form>
+    {% else %}
+        <h1>Board games playable by players who are {{ age }} years old</h1>
+        <table>
+            <tr>
+                <th>Board Game</th>
+                <th>Player Count</th>
+                <th>Playtime in Minutes</th>
+                <th>Minimum Age</th>
+            </tr>
+            {% for boardgame in boardgamesselectedplayerage %}
+                <tr>
+                    <td>{{ boardgame[1] }}</td>
+                    <td>{{ boardgame[2] }} - {{ boardgame[3] }}</td>
+                    <td>{{ boardgame[4] }} - {{ boardgame[5] }}</td>
+                    <td>{{ boardgame[6] }}</td>
+                </tr>
+            {% endfor %}
+        </table>
+    {% endif %}
 {% endblock %}

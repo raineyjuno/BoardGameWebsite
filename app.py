@@ -42,6 +42,10 @@ for boardgame in boardgames:
     minplaytime=min(minplaytime, boardgame[4])
     maxplaytime=max(maxplaytime, boardgame[5])
 
+minplayerage=boardgames[0][6]
+for boardgame in boardgames:
+    minplayerage=min(minplayerage, boardgame[6])
+
 app = Flask(__name__)
 
 @app.route("/")
@@ -136,7 +140,27 @@ def playtimesubmit():
 
 @app.route("/playerage/")
 def playeragesearch():
-    return render_template("playerage.html")
+    return render_template(
+        "playerage.html",
+        minplayerage=minplayerage)
+
+@app.route('/playerage/submit', methods=['POST'])
+def playeragesubmit():
+    age=request.form.get("playerage")
+    try:
+        age=int(age)
+    except:
+        return render_template(
+        "playerage.html",
+        minplayerage=minplayerage)
+    boardgamesselectedplayerage=[]
+    for boardgame in boardgames:
+        if boardgame[6]<=age:
+            boardgamesselectedplayerage.append(boardgame)
+    return render_template(
+        "playerage.html",
+        age=age,
+        boardgamesselectedplayerage=boardgamesselectedplayerage)
 
 @app.route("/expansions/")
 def expansionssearch():
